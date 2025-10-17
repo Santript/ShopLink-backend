@@ -1,1 +1,8 @@
+# ignore virtual environment
 .venv/
+
+# ignore python cache
+*.pyc
+
+# ignore python cache
+__pycache__/
