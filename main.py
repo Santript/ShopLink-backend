@@ -1,8 +1,14 @@
 from fastapi import FastAPI
 from datetime import date
 from utils.dbconn import get_db_connection
+from auth.auth_functions import verify_token
+from pydantic import BaseModel
 
 import uvicorn
+
+# Request models
+class TokenVerify(BaseModel):
+    idToken: str
 
 #create backend server
 app = FastAPI()
@@ -46,6 +52,20 @@ def create_new_post():
         
     except Exception as e:
         return {"error": f"Failed to create post: {str(e)}"}
+
+@app.post("/v1/verify-token")
+def verify_token_endpoint(token_data: TokenVerify):
+    """Verify Firebase ID token and return user info"""
+    try:
+        user_info = verify_token(token_data.idToken)
+        return {
+            "message": "Token verified successfully!",
+            "user_id": user_info["user_id"],
+            "email": user_info["email"]
+        }
+    except Exception as e:
+        return {"error": f"Failed to verify token: {str(e)}"}
+
 
 #run the server
 if __name__ == "__main__":

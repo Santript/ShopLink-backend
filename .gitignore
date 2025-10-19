@@ -6,3 +6,6 @@
 
 # ignore python cache
 __pycache__/
+
+# ignore Firebase service account keys
+auth/shoplinkauth-firebase-key.json
